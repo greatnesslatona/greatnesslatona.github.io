@@ -239,7 +239,8 @@ nav .in{display:flex;align-items:center;gap:14px;min-height:74px}
 form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .full{grid-column:1/-1}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
-label{display:grid;gap:6px;font-size:14px;color:var(--soft);font-weight:500}
+label{display:grid;gap:6px;font-size:14px;color:var(--soft);font-weight:500}label:has(.sug){position:relative}.sug{position:absolute;left:0;right:0;top:100%;z-index:30;margin:6px 0 0;padding:6px;list-style:none;max-height:260px;overflow-y:auto;background:var(--card);border:1px solid var(--dim);border-radius:12px;box-shadow:0 18px 40px #000a}.sug[hidden]{display:none}.sug li{padding:11px 12px;border-radius:8px;font-size:15.5px;font-weight:400;color:var(--ink);cursor:pointer}.sug li.on,.sug li:hover{background:#cba05224;color:var(--gold2)}.sug li.note{color:var(--mute);cursor:default;background:none}
+
 input[type=date],input[type=time]{cursor:pointer;color-scheme:dark}#tcell[hidden]{display:none}input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{cursor:pointer;filter:invert(72%) sepia(42%) saturate(520%) hue-rotate(2deg);opacity:1;width:20px;height:20px}#tolab[hidden],#stateL[hidden],#cityL[hidden]{display:none}.dcell{display:grid;gap:6px;align-content:start}.drow{display:grid;gap:10px}.drow.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.drow input[type=date]{padding-right:10px}.opt{color:var(--mute);font-size:.85em;font-weight:400}
 input,select,textarea{font:inherit;font-size:16px;font-weight:400;min-height:50px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;transition:border-color .2s}
 textarea{min-height:120px;resize:vertical}
@@ -491,10 +492,10 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
       <label>Duration<select id="dur" name="dur"><option>Half day</option><option>Full day</option><option>Multi-day</option><option>Evening</option><option>Not applicable</option></select></label>
       <div class="dcell"><div class="drow" id="drow"><label><span id="dlab">Date</span><input id="date" name="date" type="date" aria-describedby="e-date e-dhint"></label><label id="tolab" hidden>To<input id="date2" name="date_to" type="date" aria-describedby="e-date2 e-dhint"></label></div><small class="opt" id="e-dhint">Tap to pick from the calendar</small><small class="err" id="e-date"></small><small class="err" id="e-date2"></small></div>
       <div class="dcell" id="tcell"><div class="drow two"><label>Starts at<input id="t1" name="time_from" type="time" step="900" aria-describedby="e-t2"></label><label>Ends at<input id="t2" name="time_to" type="time" step="900" aria-describedby="e-t2"></label></div><small class="err" id="e-t2"></small></div>
-      <label>Expected guests<input id="guests" name="guests" type="number" min="1" max="100000" step="1" inputmode="numeric" aria-describedby="e-guests"><small class="err" id="e-guests"></small></label>
-      <label>Country<input id="country" name="country" list="countries" placeholder="Start typing, e.g. Nigeria" maxlength="80" autocomplete="country-name"><datalist id="countries"><option value="Nigeria"><option value="Ghana"><option value="United States"><option value="United Kingdom"><option value="Canada"><option value="South Africa"><option value="Kenya"><option value="Cameroon"><option value="Côte d'Ivoire"><option value="Senegal"><option value="Benin"><option value="Togo"><option value="Sierra Leone"><option value="Liberia"><option value="Gambia"><option value="Rwanda"><option value="Uganda"><option value="Tanzania"><option value="Ethiopia"><option value="Egypt"><option value="Morocco"><option value="United Arab Emirates"><option value="Qatar"><option value="Saudi Arabia"><option value="Ireland"><option value="France"><option value="Germany"><option value="Netherlands"><option value="Belgium"><option value="Spain"><option value="Italy"><option value="Portugal"><option value="Switzerland"><option value="Sweden"><option value="Norway"><option value="Australia"><option value="New Zealand"><option value="India"><option value="China"><option value="Japan"><option value="Singapore"><option value="Brazil"><option value="Jamaica"><option value="Trinidad and Tobago"></datalist></label>
-      <label id="stateL" hidden>State or region<input id="state" name="state" list="states" placeholder="Start typing, e.g. Lagos" maxlength="80" autocomplete="off"><datalist id="states"></datalist></label>
-      <label id="cityL" hidden>City<input id="city" name="city" list="cities" placeholder="Start typing, e.g. Ikeja" maxlength="80" autocomplete="off"><datalist id="cities"></datalist></label>
+      <label>Expected guests<select id="guests" name="guests"><option value="">Choose a range</option><option>Under 50</option><option>50 to 100</option><option>100 to 250</option><option>250 to 500</option><option>500 to 1,000</option><option>1,000 to 5,000</option><option>Over 5,000</option></select></label>
+      <label>Country<input id="country" name="country" placeholder="Start typing, e.g. Nigeria" maxlength="80" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="countries"><ul class="sug" id="countries" role="listbox" hidden></ul></label>
+      <label id="stateL" hidden>State or region<input id="state" name="state" placeholder="Start typing, e.g. Lagos" maxlength="80" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="states"><ul class="sug" id="states" role="listbox" hidden></ul></label>
+      <label id="cityL" hidden>City<input id="city" name="city" placeholder="Start typing, e.g. Ikeja" maxlength="80" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cities"><ul class="sug" id="cities" role="listbox" hidden></ul></label>
       <label>Venue<input id="loc" name="loc" placeholder="Venue or hall, if known" maxlength="140"></label>
       <label class="full">Tell her about it<textarea id="msg" name="msg" maxlength="2000" placeholder="Theme, programme, dignitaries expected, script length for voice-overs" aria-describedby="e-msg"></textarea><small class="err" id="e-msg"></small></label>
       <div class="full"><button class="btn" type="submit" id="fsend">Send enquiry</button> <span class="note" id="fnote"></span></div>
@@ -806,21 +807,46 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
   $('dur').addEventListener('change', () => { setMulti(); setTime(); }); setMulti(); setTime();
   $('date').addEventListener('change', () => { $('date2').min = $('date').value || $('date').min; });
   // Country → state → city: each list opens once the one before it is filled. Typing is always allowed.
-  const GEO_URL = 'geo.json';
+  const GEO_URL = 'geo.json?v=2';
   let geo = null, geoLoading = null;
-  const loadGeo = () => geoLoading || (geoLoading = fetch(GEO_URL).then(r => r.ok ? r.json() : null).then(d => { geo = d; if (d) fill('countries', Object.keys(d)); return d; }).catch(() => null));
-  const fill = (id, arr) => { $(id).innerHTML = arr.map(v => `<option value="${v.replace(/"/g, '&quot;')}">`).join(''); };
+  const loadGeo = () => geoLoading || (geoLoading = fetch(GEO_URL).then(r => r.ok ? r.json() : null).then(d => { geo = d; return d; }).catch(() => null).then(d => { if (!d) geoLoading = null; return d; }));
   const find = (obj, name) => { if (!obj || !name) return null; const k = Object.keys(obj).find(x => x.toLowerCase() === name.toLowerCase()); return k ? obj[k] : null; };
+  const opts = {country: () => geo ? Object.keys(geo) : [], state: () => { const st = find(geo, val('country')); return st ? Object.keys(st) : []; }, city: () => find(find(geo, val('country')), val('state')) || []};
+  const lists = {country: 'countries', state: 'states', city: 'cities'};
+  const esc = v => v.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const closeSug = k => { $(lists[k]).hidden = true; $(k).setAttribute('aria-expanded', 'false'); };
+  const showSug = k => {
+    const inp = $(k), ul = $(lists[k]), q = inp.value.trim().toLowerCase(), all = opts[k]();
+    if (!geo && k === 'country') { ul.innerHTML = '<li class="note">Loading the list…</li>'; ul.hidden = false; loadGeo().then(d => { if (document.activeElement === inp) d ? showSug(k) : closeSug(k); }); return; }
+    const starts = [], has = [];
+    for (const v of all) { const l = v.toLowerCase(); if (!q || l.startsWith(q)) starts.push(v); else if (l.includes(q)) has.push(v); }
+    const m = starts.concat(has).slice(0, 1500);
+    if (!m.length || (m.length === 1 && m[0].toLowerCase() === q)) return closeSug(k);
+    ul.innerHTML = m.map((v, i) => `<li role="option" id="${k}-o${i}" data-v="${esc(v)}">${esc(v)}</li>`).join('');
+    ul.hidden = false; ul.scrollTop = 0; inp.setAttribute('aria-expanded', 'true');
+  };
+  const pick = (k, v) => { $(k).value = v; closeSug(k); $(k).dispatchEvent(new Event('change')); const nx = k === 'country' ? 'state' : k === 'state' ? 'city' : null; if (nx) setTimeout(() => { $(nx).focus(); }, 30); };
   const onCountry = () => {
     const c = val('country'); $('stateL').hidden = !c; if (!c) { $('state').value = ''; $('city').value = ''; $('cityL').hidden = true; }
-    const st = find(geo, c); fill('states', st ? Object.keys(st) : []); onState();
+    onState();
   };
-  const onState = () => {
-    const sv = val('state'); $('cityL').hidden = !sv; if (!sv) $('city').value = '';
-    const cities = find(find(geo, val('country')), sv); fill('cities', cities || []);
-  };
-  ['input', 'change'].forEach(ev => { $('country').addEventListener(ev, onCountry); $('state').addEventListener(ev, onState); });
-  $('country').addEventListener('focus', () => loadGeo().then(onCountry));
+  const onState = () => { const sv = val('state'); $('cityL').hidden = !sv; if (!sv) $('city').value = ''; };
+  Object.keys(lists).forEach(k => {
+    const inp = $(k), ul = $(lists[k]);
+    inp.addEventListener('focus', () => { (geo ? Promise.resolve(geo) : loadGeo()).then(() => { if (document.activeElement === inp) showSug(k); }); });
+    inp.addEventListener('input', () => { if (k === 'country') onCountry(); if (k === 'state') onState(); showSug(k); });
+    inp.addEventListener('change', () => { if (k === 'country') onCountry(); if (k === 'state') onState(); });
+    inp.addEventListener('blur', () => setTimeout(() => closeSug(k), 150));
+    inp.addEventListener('keydown', e => {
+      if (ul.hidden) { if (e.key === 'ArrowDown') showSug(k); return; }
+      const items = [...ul.querySelectorAll('li[data-v]')]; let i = items.findIndex(x => x.classList.contains('on'));
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); i = e.key === 'ArrowDown' ? Math.min(i + 1, items.length - 1) : Math.max(i - 1, 0); items.forEach((x, j) => x.classList.toggle('on', j === i)); if (items[i]) { items[i].scrollIntoView({block: 'nearest'}); inp.setAttribute('aria-activedescendant', items[i].id); } }
+      else if (e.key === 'Enter' && i > -1) { e.preventDefault(); pick(k, items[i].dataset.v); }
+      else if (e.key === 'Escape') closeSug(k);
+    });
+    ul.addEventListener('mousedown', e => e.preventDefault());
+    ul.addEventListener('click', e => { const li = e.target.closest('li[data-v]'); if (li) { e.preventDefault(); pick(k, li.dataset.v); } });
+  });
   new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { loadGeo(); o.disconnect(); } }, {rootMargin: '600px'}).observe($('f'));
   const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, phoneRe = /^\+?[\d\s().-]{7,20}$/;
   const checks = {
@@ -829,7 +855,6 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
     date: () => { const d = val('date'); if (!d) return ''; const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd) < today ? 'Please choose a date from today onwards.' : ''; },
     date2: () => { const e = val('date2'); if (!multi() || !e) return ''; const s0 = val('date'); if (!s0) return 'Please choose the start date too.'; return e < s0 ? 'The end date must be after the start date.' : ''; },
     t2: () => { const a = val('t1'), b = val('t2'); if (!b || !a || multi()) return ''; return b <= a ? 'The end time must be after the start time.' : ''; },
-    guests: () => { const g = val('guests'); if (!g) return ''; const n = Number(g); return Number.isInteger(n) && n >= 1 && n <= 100000 ? '' : 'Please enter a whole number of guests.'; },
     msg: () => val('msg').length > 2000 ? 'Please keep this under 2,000 characters.' : ''
   };
   const check = id => { const m = checks[id](); $('e-' + id).textContent = m; $(id).setAttribute('aria-invalid', m ? 'true' : 'false'); return !m; };
@@ -877,7 +902,7 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
       }
       $('sent').classList.add('on'); $('sent').focus({preventScroll: true}); $('sent').scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'});
       $('f').querySelectorAll('input:not([type=hidden]),textarea').forEach(i => { i.value = ''; i.removeAttribute('aria-invalid'); });
-      onCountry();
+      $('guests').value = ''; onCountry();
       showEmail('Your copy', 'Keep this for your records.'); $('done').classList.add('copyonly');
       $('sent').focus({preventScroll: true});
     } catch {
