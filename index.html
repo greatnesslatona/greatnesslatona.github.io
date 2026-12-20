@@ -240,7 +240,7 @@ form{background:var(--card);border:1px solid var(--line);border-radius:24px;padd
 .full{grid-column:1/-1}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 label{display:grid;gap:6px;font-size:14px;color:var(--soft);font-weight:500}
-input[type=date],input[type=time]{cursor:pointer;color-scheme:dark}#tcell[hidden]{display:none}input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{cursor:pointer;filter:invert(72%) sepia(42%) saturate(520%) hue-rotate(2deg);opacity:1;width:20px;height:20px}#tolab[hidden]{display:none}.dcell{display:grid;gap:6px;align-content:start}.drow{display:grid;gap:10px}.drow.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.drow input[type=date]{padding-right:10px}.opt{color:var(--mute);font-size:.85em;font-weight:400}
+input[type=date],input[type=time]{cursor:pointer;color-scheme:dark}#tcell[hidden]{display:none}input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{cursor:pointer;filter:invert(72%) sepia(42%) saturate(520%) hue-rotate(2deg);opacity:1;width:20px;height:20px}#tolab[hidden],#stateL[hidden],#cityL[hidden]{display:none}.dcell{display:grid;gap:6px;align-content:start}.drow{display:grid;gap:10px}.drow.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.drow input[type=date]{padding-right:10px}.opt{color:var(--mute);font-size:.85em;font-weight:400}
 input,select,textarea{font:inherit;font-size:16px;font-weight:400;min-height:50px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;transition:border-color .2s}
 textarea{min-height:120px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
@@ -492,9 +492,9 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
       <div class="dcell"><div class="drow" id="drow"><label><span id="dlab">Date</span><input id="date" name="date" type="date" aria-describedby="e-date e-dhint"></label><label id="tolab" hidden>To<input id="date2" name="date_to" type="date" aria-describedby="e-date2 e-dhint"></label></div><small class="opt" id="e-dhint">Tap to pick from the calendar</small><small class="err" id="e-date"></small><small class="err" id="e-date2"></small></div>
       <div class="dcell" id="tcell"><div class="drow two"><label>Starts at<input id="t1" name="time_from" type="time" step="900" aria-describedby="e-t2"></label><label>Ends at<input id="t2" name="time_to" type="time" step="900" aria-describedby="e-t2"></label></div><small class="err" id="e-t2"></small></div>
       <label>Expected guests<input id="guests" name="guests" type="number" min="1" max="100000" step="1" inputmode="numeric" aria-describedby="e-guests"><small class="err" id="e-guests"></small></label>
-      <label>City<input id="city" name="city" placeholder="e.g. Lagos, Houston, London" maxlength="80" autocomplete="address-level2"></label>
-      <label>State or region<input id="state" name="state" placeholder="e.g. Lagos State, Texas, Greater London" maxlength="80" autocomplete="address-level1"></label>
       <label>Country<input id="country" name="country" list="countries" placeholder="Start typing, e.g. Nigeria" maxlength="80" autocomplete="country-name"><datalist id="countries"><option value="Nigeria"><option value="Ghana"><option value="United States"><option value="United Kingdom"><option value="Canada"><option value="South Africa"><option value="Kenya"><option value="Cameroon"><option value="Côte d'Ivoire"><option value="Senegal"><option value="Benin"><option value="Togo"><option value="Sierra Leone"><option value="Liberia"><option value="Gambia"><option value="Rwanda"><option value="Uganda"><option value="Tanzania"><option value="Ethiopia"><option value="Egypt"><option value="Morocco"><option value="United Arab Emirates"><option value="Qatar"><option value="Saudi Arabia"><option value="Ireland"><option value="France"><option value="Germany"><option value="Netherlands"><option value="Belgium"><option value="Spain"><option value="Italy"><option value="Portugal"><option value="Switzerland"><option value="Sweden"><option value="Norway"><option value="Australia"><option value="New Zealand"><option value="India"><option value="China"><option value="Japan"><option value="Singapore"><option value="Brazil"><option value="Jamaica"><option value="Trinidad and Tobago"></datalist></label>
+      <label id="stateL" hidden>State or region<input id="state" name="state" list="states" placeholder="Start typing, e.g. Lagos" maxlength="80" autocomplete="off"><datalist id="states"></datalist></label>
+      <label id="cityL" hidden>City<input id="city" name="city" list="cities" placeholder="Start typing, e.g. Ikeja" maxlength="80" autocomplete="off"><datalist id="cities"></datalist></label>
       <label>Venue<input id="loc" name="loc" placeholder="Venue or hall, if known" maxlength="140"></label>
       <label class="full">Tell her about it<textarea id="msg" name="msg" maxlength="2000" placeholder="Theme, programme, dignitaries expected, script length for voice-overs" aria-describedby="e-msg"></textarea><small class="err" id="e-msg"></small></label>
       <div class="full"><button class="btn" type="submit" id="fsend">Send enquiry</button> <span class="note" id="fnote"></span></div>
@@ -519,8 +519,7 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
         <a href="https://www.facebook.com/greatness.latona.33/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15.2 7.6h-1.5c-1.4 0-2.2.8-2.2 2.3V21M9.4 12.4h5.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
         <a href="https://www.linkedin.com/in/greatness-latona-146056227/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 10v6.5M7.5 7.3v.1M11 16.5V10m0 2.8c0-1.6 1-2.9 2.6-2.9s2.4 1.1 2.4 2.9v3.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
         <a href="https://x.com/DigitalGenuis1" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4h4.2l10.8 16h-4.2zM19.2 4l-6.1 6.9M4.8 20l6.2-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></a>
-      </div>
-    <span class="ltime">Lagos &middot; <span id="ltime">--:--</span> WAT</span></div>
+      </div></div>
 </footer>
 
 <script>
@@ -669,7 +668,6 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
     e.preventDefault();
   });
   kick();
-  const lt = () => { $('ltime').textContent = new Date().toLocaleTimeString('en-GB', {timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit'}); }; lt(); setInterval(lt, 30000);
   document.querySelectorAll('.ros-in li').forEach((li, i) => li.style.setProperty('--i', i));
   $('vbook').addEventListener('click', () => { $('type').value = 'Voice-over'; $('dur').value = 'Not applicable'; });
 
@@ -747,7 +745,7 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
       if (stagger) { const sib = [...el.parentNode.children].filter(c => c.matches(sel)); el.style.setProperty('--d', Math.min(sib.indexOf(el), 8)); }
     });
     mark('main .kick:not([aria-hidden])', '', false); mark('main .lede', '', false);
-    mark('.eng li'); mark('.reel', 'zoom'); mark('.svc'); mark('.facts > div'); mark('.faq details'); mark('.contact a'); mark('.vlist li'); mark('#f', '', false); mark('.film .meta', '', false); mark('.memo', '', false);
+    mark('.eng li'); mark('.reel', 'zoom'); mark('.svc'); mark('.facts > div'); mark('.faq details'); mark('.vlist li'); mark('#f', '', false); mark('.film .meta', '', false); mark('.memo', '', false);
     const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('iv'); rio.unobserve(e.target); } }), {threshold: 0.12, rootMargin: '0px 0px -6% 0px'});
     document.querySelectorAll('.rv, .rvh').forEach(el => rio.observe(el));
     // reels and services live in horizontal scrollers: reveal them when their row is in view
@@ -808,6 +806,23 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
   const setTime = () => { const na = $('dur').value === 'Not applicable'; $('tcell').hidden = na; if (na) { $('t1').value = $('t2').value = ''; $('e-t2').textContent = ''; } };
   $('dur').addEventListener('change', () => { setMulti(); setTime(); }); setMulti(); setTime();
   $('date').addEventListener('change', () => { $('date2').min = $('date').value || $('date').min; });
+  // Country → state → city: each list opens once the one before it is filled. Typing is always allowed.
+  const GEO_URL = 'geo.json';
+  let geo = null, geoLoading = null;
+  const loadGeo = () => geoLoading || (geoLoading = fetch(GEO_URL).then(r => r.ok ? r.json() : null).then(d => { geo = d; if (d) fill('countries', Object.keys(d)); return d; }).catch(() => null));
+  const fill = (id, arr) => { $(id).innerHTML = arr.map(v => `<option value="${v.replace(/"/g, '&quot;')}">`).join(''); };
+  const find = (obj, name) => { if (!obj || !name) return null; const k = Object.keys(obj).find(x => x.toLowerCase() === name.toLowerCase()); return k ? obj[k] : null; };
+  const onCountry = () => {
+    const c = val('country'); $('stateL').hidden = !c; if (!c) { $('state').value = ''; $('city').value = ''; $('cityL').hidden = true; }
+    const st = find(geo, c); fill('states', st ? Object.keys(st) : []); onState();
+  };
+  const onState = () => {
+    const sv = val('state'); $('cityL').hidden = !sv; if (!sv) $('city').value = '';
+    const cities = find(find(geo, val('country')), sv); fill('cities', cities || []);
+  };
+  ['input', 'change'].forEach(ev => { $('country').addEventListener(ev, onCountry); $('state').addEventListener(ev, onState); });
+  $('country').addEventListener('focus', () => loadGeo().then(onCountry));
+  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { loadGeo(); o.disconnect(); } }, {rootMargin: '600px'}).observe($('f'));
   const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, phoneRe = /^\+?[\d\s().-]{7,20}$/;
   const checks = {
     name: () => val('name').length < 2 ? 'Please enter your name.' : '',
@@ -863,6 +878,7 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
       }
       $('sent').classList.add('on'); $('sent').focus({preventScroll: true}); $('sent').scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'});
       $('f').querySelectorAll('input:not([type=hidden]),textarea').forEach(i => { i.value = ''; i.removeAttribute('aria-invalid'); });
+      onCountry();
       showEmail('Your copy', 'Keep this for your records.'); $('done').classList.add('copyonly');
       $('sent').focus({preventScroll: true});
     } catch {
