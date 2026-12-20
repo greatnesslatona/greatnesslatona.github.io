@@ -239,7 +239,7 @@ nav .in{display:flex;align-items:center;gap:14px;min-height:74px}
 form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .full{grid-column:1/-1}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
-label{display:grid;gap:6px;font-size:14px;color:var(--soft);font-weight:500}label:has(.sug){position:relative}.sug{position:absolute;left:0;right:0;top:100%;z-index:30;margin:6px 0 0;padding:6px;list-style:none;max-height:260px;overflow-y:auto;background:var(--card);border:1px solid var(--dim);border-radius:12px;box-shadow:0 18px 40px #000a}.sug[hidden]{display:none}.sug li{padding:11px 12px;border-radius:8px;font-size:15.5px;font-weight:400;color:var(--ink);cursor:pointer}.sug li.on,.sug li:hover{background:#cba05224;color:var(--gold2)}.sug li.note{color:var(--mute);cursor:default;background:none}
+label{display:grid;gap:6px;font-size:14px;color:var(--soft);font-weight:500}label:has(.sug){position:relative}.sug{position:absolute;left:0;right:0;top:100%;z-index:30;margin:6px 0 0;padding:6px;list-style:none;max-height:260px;overflow-y:auto;background:var(--card);border:1px solid var(--dim);border-radius:12px;box-shadow:0 18px 40px #000a}.sug[hidden]{display:none}#guests{padding-right:44px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23cba052' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/20px}.sug li{padding:11px 12px;border-radius:8px;font-size:15.5px;font-weight:400;color:var(--ink);cursor:pointer}.sug li.on,.sug li:hover{background:#cba05224;color:var(--gold2)}.sug li.note{color:var(--mute);cursor:default;background:none}
 
 input[type=date],input[type=time]{cursor:pointer;color-scheme:dark}#tcell[hidden]{display:none}input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{cursor:pointer;filter:invert(72%) sepia(42%) saturate(520%) hue-rotate(2deg);opacity:1;width:20px;height:20px}#tolab[hidden],#stateL[hidden],#cityL[hidden]{display:none}.dcell{display:grid;gap:6px;align-content:start}.drow{display:grid;gap:10px}.drow.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.drow input[type=date]{padding-right:10px}.opt{color:var(--mute);font-size:.85em;font-weight:400}
 input,select,textarea{font:inherit;font-size:16px;font-weight:400;min-height:50px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;transition:border-color .2s}
@@ -492,7 +492,7 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
       <label>Duration<select id="dur" name="dur"><option>Half day</option><option>Full day</option><option>Multi-day</option><option>Evening</option><option>Not applicable</option></select></label>
       <div class="dcell"><div class="drow" id="drow"><label><span id="dlab">Date</span><input id="date" name="date" type="date" aria-describedby="e-date e-dhint"></label><label id="tolab" hidden>To<input id="date2" name="date_to" type="date" aria-describedby="e-date2 e-dhint"></label></div><small class="opt" id="e-dhint">Tap to pick from the calendar</small><small class="err" id="e-date"></small><small class="err" id="e-date2"></small></div>
       <div class="dcell" id="tcell"><div class="drow two"><label>Starts at<input id="t1" name="time_from" type="time" step="900" aria-describedby="e-t2"></label><label>Ends at<input id="t2" name="time_to" type="time" step="900" aria-describedby="e-t2"></label></div><small class="err" id="e-t2"></small></div>
-      <label>Expected guests<select id="guests" name="guests"><option value="">Choose a range</option><option>Under 50</option><option>50 to 100</option><option>100 to 250</option><option>250 to 500</option><option>500 to 1,000</option><option>1,000 to 5,000</option><option>Over 5,000</option></select></label>
+      <label>Expected guests<input id="guests" name="guests" placeholder="Type a number or pick a range" maxlength="40" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="guestlist"><ul class="sug" id="guestlist" role="listbox" hidden></ul></label>
       <label>Country<input id="country" name="country" placeholder="Start typing, e.g. Nigeria" maxlength="80" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="countries"><ul class="sug" id="countries" role="listbox" hidden></ul></label>
       <label id="stateL" hidden>State or region<input id="state" name="state" placeholder="Start typing, e.g. Lagos" maxlength="80" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="states"><ul class="sug" id="states" role="listbox" hidden></ul></label>
       <label id="cityL" hidden>City<input id="city" name="city" placeholder="Start typing, e.g. Ikeja" maxlength="80" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cities"><ul class="sug" id="cities" role="listbox" hidden></ul></label>
@@ -811,8 +811,8 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
   let geo = null, geoLoading = null;
   const loadGeo = () => geoLoading || (geoLoading = fetch(GEO_URL).then(r => r.ok ? r.json() : null).then(d => { geo = d; return d; }).catch(() => null).then(d => { if (!d) geoLoading = null; return d; }));
   const find = (obj, name) => { if (!obj || !name) return null; const k = Object.keys(obj).find(x => x.toLowerCase() === name.toLowerCase()); return k ? obj[k] : null; };
-  const opts = {country: () => geo ? Object.keys(geo) : [], state: () => { const st = find(geo, val('country')); return st ? Object.keys(st) : []; }, city: () => find(find(geo, val('country')), val('state')) || []};
-  const lists = {country: 'countries', state: 'states', city: 'cities'};
+  const opts = {country: () => geo ? Object.keys(geo) : [], state: () => { const st = find(geo, val('country')); return st ? Object.keys(st) : []; }, city: () => find(find(geo, val('country')), val('state')) || [], guests: () => ['Under 50', '50 to 100', '100 to 250', '250 to 500', '500 to 1,000', '1,000 to 5,000', 'Over 5,000']};
+  const lists = {country: 'countries', state: 'states', city: 'cities', guests: 'guestlist'};
   const esc = v => v.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const closeSug = k => { $(lists[k]).hidden = true; $(k).setAttribute('aria-expanded', 'false'); };
   const showSug = k => {
@@ -833,10 +833,11 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
   const onState = () => { const sv = val('state'); $('cityL').hidden = !sv; if (!sv) $('city').value = ''; };
   Object.keys(lists).forEach(k => {
     const inp = $(k), ul = $(lists[k]);
-    inp.addEventListener('focus', () => { (geo ? Promise.resolve(geo) : loadGeo()).then(() => { if (document.activeElement === inp) showSug(k); }); });
+    inp.addEventListener('focus', () => { (geo || k === 'guests' ? Promise.resolve(geo) : loadGeo()).then(() => { if (document.activeElement === inp) showSug(k); }); });
     inp.addEventListener('input', () => { if (k === 'country') onCountry(); if (k === 'state') onState(); showSug(k); });
     inp.addEventListener('change', () => { if (k === 'country') onCountry(); if (k === 'state') onState(); });
     inp.addEventListener('blur', () => setTimeout(() => closeSug(k), 150));
+    inp.addEventListener('click', () => { if (ul.hidden && document.activeElement === inp && (geo || k === 'guests')) showSug(k); });
     inp.addEventListener('keydown', e => {
       if (ul.hidden) { if (e.key === 'ArrowDown') showSug(k); return; }
       const items = [...ul.querySelectorAll('li[data-v]')]; let i = items.findIndex(x => x.classList.contains('on'));
