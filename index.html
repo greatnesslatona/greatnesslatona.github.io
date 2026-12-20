@@ -7,7 +7,7 @@
 <meta name="description" content="Greatness Latona is the Global MC and voice artist, based in Lagos, Nigeria, for conferences, exhibitions, summits, brand experiences and corporate events. Watch her reels, hear her voice and request availability.">
 <meta name="theme-color" content="#0a0807">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="media/icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -310,7 +310,7 @@ footer .row2{max-width:1240px;margin:30px auto 0;display:flex;flex-wrap:wrap;gap
 "hasOfferCatalog":{"@type": "OfferCatalog", "name": "Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Conference and summit hosting"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Exhibition and trade show hosting"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Brand activations"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Corporate events"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Panel moderation"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Voice-overs"}}]}}
 ]}
 </script>
-<link rel="preload" as="image" href="media/cut-1.webp" fetchpriority="high">
+<link rel="preload" as="image" href="cut-1.webp" fetchpriority="high">
 </head>
 <body>
 <div class="lbox t" aria-hidden="true"></div><div class="lbox b" aria-hidden="true"></div>
@@ -332,7 +332,7 @@ footer .row2{max-width:1240px;margin:30px auto 0;display:flex;flex-wrap:wrap;gap
   <div class="spot"></div>
   <canvas id="dust" aria-hidden="true"></canvas>
   <div class="giant" aria-hidden="true" id="giant"></div>
-  <img class="cut" src="media/cut-1.webp" fetchpriority="high" alt="Greatness Latona in a rust suit, arms folded, smiling">
+  <img class="cut" src="cut-1.webp" fetchpriority="high" alt="Greatness Latona in a rust suit, arms folded, smiling">
   <div class="latona" aria-hidden="true"><span>Latona</span></div>
   <h1 class="sr">Greatness Latona, The Global MC</h1>
   <div class="hside l">
@@ -404,7 +404,7 @@ footer .row2{max-width:1240px;margin:30px auto 0;display:flex;flex-wrap:wrap;gap
 
 <section class="voice band" id="voice">
   <div class="in">
-    <div class="vimg"><div class="rings" aria-hidden="true"><i></i><i></i><i></i></div><img src="media/cut-7.webp" loading="lazy" decoding="async" alt="Greatness Latona on stage in a red dress, laughing into a microphone"></div>
+    <div class="vimg"><div class="rings" aria-hidden="true"><i></i><i></i><i></i></div><img src="cut-7.webp" loading="lazy" decoding="async" alt="Greatness Latona on stage in a red dress, laughing into a microphone"></div>
     <div>
       <div class="kick">Voice artist</div>
       <h2>The voice behind <em>the message</em></h2>
@@ -418,7 +418,7 @@ footer .row2{max-width:1240px;margin:30px auto 0;display:flex;flex-wrap:wrap;gap
           <span class="mtime" id="tcur">0:00.00</span>
           <span class="mrem" id="mrem">-1:16</span>
         </div>
-        <audio id="aud" src="media/voice-demo.mp3" preload="metadata"></audio>
+        <audio id="aud" src="voice-demo.mp3" preload="metadata"></audio>
       </div>
       <ul class="vlist"><li>Commercials</li><li>Narration</li><li>Event voice</li><li>Brand voice</li></ul>
       <div class="acts" style="margin-top:28px"><a class="btn" href="#book" id="vbook">Request a voice-over</a></div>
@@ -549,7 +549,7 @@ footer .row2{max-width:1240px;margin:30px auto 0;display:flex;flex-wrap:wrap;gap
     ['BIC Back to School','School brand activation','Activation host','bic'],
     ['WAAS','Exhibition','Show-floor host','auto-show']
   ];
-  $('eng').innerHTML = eng.map(([a,b,c,img], i) => `<li data-img="media/peek-${img}.jpg"><span class="n">${String(i+1).padStart(2,'0')}</span><b>${a}</b><span>${b}<small>${c}</small></span></li>`).join('');
+  $('eng').innerHTML = eng.map(([a,b,c,img], i) => `<li data-img="peek-${img}.jpg"><span class="n">${String(i+1).padStart(2,'0')}</span><b>${a}</b><span>${b}<small>${c}</small></span></li>`).join('');
   const peek = $('peek'), pimg = $('peekImg');
   document.querySelectorAll('.eng li').forEach(li => {
     li.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; pimg.src = li.dataset.img; peek.classList.add('on'); });
@@ -566,7 +566,7 @@ footer .row2{max-width:1240px;margin:30px auto 0;display:flex;flex-wrap:wrap;gap
     ['client-review','In the client\u2019s words','Post-event review'],['highlights','Highlights','Stages across Lagos']
   ];
   const row = $('row'), aud = $('aud');
-  row.innerHTML = reels.map(([f,t,s]) => `<div class="reel"><video src="media/${f}.mp4" data-poster="media/${f}.jpg" preload="none" playsinline aria-label="${t}"></video><button class="play" aria-label="Play ${t}">${playSvg}</button><div class="cap"><small>${s}</small><b>${t}</b></div></div>`).join('');
+  row.innerHTML = reels.map(([f,t,s]) => `<div class="reel"><video src="${/^(aisce-host|aisce-promo)$/.test(f)?"media/":""}${f}.mp4" data-poster="${/^(aisce-host|aisce-promo)$/.test(f)?"media/":""}${f}.jpg" preload="none" playsinline aria-label="${t}"></video><button class="play" aria-label="Play ${t}">${playSvg}</button><div class="cap"><small>${s}</small><b>${t}</b></div></div>`).join('');
   // load video cover images only when their section is close to the screen
   const pio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.querySelectorAll('video[data-poster]').forEach(v => { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); }); pio.unobserve(e.target); }), {rootMargin: '900px 0px'});
   ['film', 'reels'].forEach(id => pio.observe($(id)));
