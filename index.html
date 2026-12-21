@@ -72,6 +72,8 @@ nav .in{display:flex;align-items:center;gap:14px;min-height:74px}
 /* hero */
 .hero{min-height:100svh;padding:90px max(5vw,16px) 0;position:relative;overflow:hidden;background:radial-gradient(ellipse 45% 55% at 50% 55%,#3b2512 0%,#1a110b 45%,var(--bg) 75%)}
 .spot{position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,40%),#f0d5951c,transparent 60%);pointer-events:none}
+.hpic{position:absolute;inset:0}.hpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;max-width:none}.hbg{z-index:0;filter:brightness(.42) saturate(.85)}.hpic::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#0a0807cc 0%,transparent 22%,transparent 62%,#0a0807 100%),linear-gradient(90deg,#0a0807b0,transparent 30%,transparent 70%,#0a0807b0);pointer-events:none}.hfg{z-index:1;animation:fade 1.4s .2s ease both}@keyframes fade{from{opacity:0}}.hero .giant{z-index:0}.hero .latona{z-index:2}
+@media(max-width:760px){.hpic{position:relative;inset:auto;margin:calc(104px + 17vw) calc(-1 * max(5vw,16px)) 0;aspect-ratio:4/5;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}.hpic img{object-position:50% 20%}.hpic::after{background:linear-gradient(180deg,#0a0807 0%,#0a0807b3 12%,transparent 34%)}}
 .giant{position:absolute;left:0;right:0;top:clamp(110px,17vh,180px);text-align:center;font-family:"Bodoni Moda",serif;font-weight:700;font-size:clamp(60px,15.4vw,250px);line-height:.85;letter-spacing:-.03em;white-space:nowrap;transform:translateX(calc(var(--hp,0) * -18%));pointer-events:none}
 .giant span{display:inline-block;background:linear-gradient(180deg,#f6e2ad 0%,#cba052 45%,#6d4a1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:up 1.2s cubic-bezier(.2,.8,.2,1) both}
 .cut{position:absolute;left:50%;bottom:0;height:min(90svh,1040px);z-index:1;max-width:none;transform:translateX(-50%) translateY(calc(var(--hp,0) * 8%)) scale(calc(1 + var(--hp,0) * .06));transform-origin:50% 100%;filter:brightness(1.08) contrast(1.1) saturate(1.08) drop-shadow(0 30px 60px #000c);animation:rise 1.4s .25s cubic-bezier(.2,.8,.2,1) both}
@@ -101,6 +103,8 @@ nav .in{display:flex;align-items:center;gap:14px;min-height:74px}
 .say{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(30px,4.6vw,62px);line-height:1.12;letter-spacing:-.01em;max-width:none;margin:0}
 .say i{font-style:normal;color:#5d5148;transition:color .5s}
 .say i.on{color:var(--ink)}.say i.g{font-style:italic}.say i.g.on{color:var(--gold2)}
+#about{overflow-x:clip}.abio{position:relative;isolation:isolate;min-height:min(92vh,860px);display:flex;align-items:center;padding:clamp(40px,6vw,80px) 0}.abio .say{max-width:52%;position:relative;z-index:3;font-size:clamp(30px,3.5vw,50px)}.apic{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;z-index:0;overflow:hidden}.apic img{position:absolute;top:0;right:0;height:100%;width:72%;object-fit:cover;object-position:30% 22%;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}.abg{filter:brightness(.45) saturate(.85)}.afg{z-index:1}.apic::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,var(--bg) 0%,transparent 14%,transparent 86%,var(--bg) 100%);pointer-events:none}
+@media(max-width:760px){.abio{display:block;min-height:0;padding:min(118vw,560px) 0 10px}.abio .say{max-width:none}.apic img{width:100%;height:min(135vw,640px);object-position:50% 15%;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}.apic::after{background:linear-gradient(180deg,var(--bg) 0%,transparent 12%)}}
 .about2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:clamp(48px,6vw,80px);padding-top:32px;border-top:1px solid var(--line)}
 .about2 h3{color:var(--gold2);font-size:22px;margin-bottom:6px}
 .about2 p{color:var(--soft);font-size:15.5px;margin:0}
@@ -158,8 +162,8 @@ nav .in{display:flex;align-items:center;gap:14px;min-height:74px}
 .dots i{display:block;height:100%;width:var(--rw,20%);transform:translateX(var(--rx,0%));background:var(--gold)}
 
 /* voice */
-.voice{position:relative;overflow:hidden;background:radial-gradient(ellipse 40% 60% at 22% 60%,#4a2410 0%,transparent 70%),var(--bg)}
-.voice .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:center}
+.voice{position:relative;overflow:hidden;background:radial-gradient(ellipse 50% 60% at 50% 60%,#4a2410 0%,transparent 70%),var(--bg)}
+.voice .in{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
 .vimg{position:relative;justify-self:center;width:100%;max-width:400px}
 .vimg img{position:relative;width:auto;max-height:76vh;margin:0 auto;filter:drop-shadow(0 30px 50px #000c);-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
 .voice .in{position:relative;z-index:1}
@@ -307,7 +311,7 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
 "hasOfferCatalog":{"@type": "OfferCatalog", "name": "Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Conference and summit hosting"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Exhibition and trade show hosting"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Brand activations"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Corporate events"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Panel moderation"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Voice-overs"}}]}}
 ]}
 </script>
-<link rel="preload" as="image" href="cut-1.webp" fetchpriority="high">
+<link rel="preload" as="image" href="stage-bg.jpg" fetchpriority="high">
 </head>
 <body>
 <div class="lbox t" aria-hidden="true"></div><div class="lbox b" aria-hidden="true"></div>
@@ -328,8 +332,9 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
 <header class="hero" id="top">
   <div class="spot"></div>
   <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="hpic"><img class="hbg" src="stage-bg.jpg" fetchpriority="high" alt="Greatness Latona in a pink suit, smiling as she speaks at the AISCE 2026 conference"><img class="hfg" src="stage-fg.webp" alt="" aria-hidden="true"></div>
   <div class="giant" aria-hidden="true" id="giant"></div>
-  <img class="cut" src="cut-1.webp" fetchpriority="high" alt="Greatness Latona in a rust suit, arms folded, smiling">
+  
   <div class="latona" aria-hidden="true"><span>Latona</span></div>
   <h1 class="sr">Greatness Latona, The Global MC</h1>
   <div class="hside l">
@@ -349,7 +354,7 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
   <div class="in">
     <h2 class="sr" id="about-h">About Greatness</h2>
     <div class="kick" aria-hidden="true">About Greatness</div>
-    <p class="say" id="say">Greatness Latona, also known as The Global MC, is a *registered *nurse. She keeps your programme on time, your *dignitaries properly *honoured and your audience on its feet — from the first welcome to the final *thank-you.</p>
+    <div class="abio"><div class="apic"><img class="abg" src="about-bg.jpg" loading="lazy" decoding="async" alt="Greatness Latona in a pink suit, clapping and smiling on stage at AISCE 2026"><img class="afg" src="about-fg.webp" loading="lazy" decoding="async" alt="" aria-hidden="true"></div><p class="say" id="say">Greatness Latona, The Global MC, is an event host, speaker, voice artist and *registered *nurse. From corporate conferences to moderated conversations and red carpets, she brings *structure, *energy and intentional storytelling, so every audience feels *seen, involved and connected, long after the moment is over.</p></div>
     <div class="about2">
       <div class="lift pre"><h3>Composure</h3><p>Calm, clear delivery that keeps formal programmes on track, even when plans shift.</p></div>
       <div class="lift pre"><h3>Protocol</h3><p>Commissioners, chairs, sponsors and speakers introduced correctly and graciously.</p></div>
@@ -371,7 +376,7 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
       <p class="soft">The Accounting and Entrepreneurship Summit for Students, "Transcending Known Boundaries", at the University of Lagos. Greatness hosted on the main stage.</p>
     </div>
     <div class="player" id="player">
-      <video id="fv" src="media/access-film.mp4" data-poster="media/access-film.jpg" preload="none" playsinline aria-label="ACCESS summit event film"></video>
+      <video id="fv" src="media/access-film.mp4" data-poster="media/access-film.jpg" preload="none" playsinline controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback aria-label="ACCESS summit event film"></video>
       <button class="bigplay" id="fplay" aria-label="Play film: ACCESS summit event">Play film</button>
     </div>
     <div class="meta"><span><b>Venue</b> · J.F. Ade Ajayi Auditorium, UNILAG</span><span><b>Date</b> · June 2026</span><span><b>Film</b> · Storytide Media</span></div>
@@ -401,7 +406,6 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
 
 <section class="voice band" id="voice">
   <div class="in">
-    <div class="vimg"><div class="rings" aria-hidden="true"><i></i><i></i><i></i></div><img src="cut-7.webp" loading="lazy" decoding="async" alt="Greatness Latona on stage in a red dress, laughing into a microphone"></div>
     <div>
       <div class="kick">Voice artist</div>
       <h2>The voice behind <em>the message</em></h2>
@@ -564,11 +568,12 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
     ['client-review','In the client\u2019s words','Post-event review'],['highlights','Highlights','Stages across Lagos']
   ];
   const row = $('row'), aud = $('aud');
-  row.innerHTML = reels.map(([f,t,s]) => `<div class="reel"><video src="${/^(aisce-host|aisce-promo)$/.test(f)?"media/":""}${f}.mp4" data-poster="${/^(aisce-host|aisce-promo)$/.test(f)?"media/":""}${f}.jpg" preload="none" playsinline aria-label="${t}"></video><button class="play" aria-label="Play ${t}">${playSvg}</button><div class="cap"><small>${s}</small><b>${t}</b></div></div>`).join('');
+  row.innerHTML = reels.map(([f,t,s]) => `<div class="reel"><video src="${/^(aisce-host|aisce-promo)$/.test(f)?"media/":""}${f}.mp4" data-poster="${/^(aisce-host|aisce-promo)$/.test(f)?"media/":""}${f}.jpg" preload="none" playsinline controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback aria-label="${t}"></video><button class="play" aria-label="Play ${t}">${playSvg}</button><div class="cap"><small>${s}</small><b>${t}</b></div></div>`).join('');
   // load video cover images only when their section is close to the screen
   const pio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.querySelectorAll('video[data-poster]').forEach(v => { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); }); pio.unobserve(e.target); }), {rootMargin: '900px 0px'});
   ['film', 'reels'].forEach(id => pio.observe($(id)));
   const media = () => [...document.querySelectorAll('.reel video, #fv'), aud];
+  document.addEventListener('contextmenu', e => { if (e.target.closest('video, .reel, .film')) e.preventDefault(); });
   const solo = v => media().forEach(o => { if (o !== v) o.pause(); });
   const wire = (box, v, btn) => {
     btn.addEventListener('click', () => v.play().catch(() => {}));
@@ -784,7 +789,7 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
       svRaf = 0; const d = scrollY - lastY; lastY = scrollY;
       sv += (Math.max(-12, Math.min(12, d * .35)) - sv) * .25;
       root.style.setProperty('--sv', sv.toFixed(2));
-      vimg.style.setProperty('--vp', (prog(voiceSec) - .5).toFixed(3));
+      if (vimg) vimg.style.setProperty('--vp', (prog(voiceSec) - .5).toFixed(3));
       if (Math.abs(sv) > .05) svRaf = requestAnimationFrame(vel); else root.style.setProperty('--sv', 0);
     };
     addEventListener('scroll', () => { if (!svRaf) svRaf = requestAnimationFrame(vel); }, {passive: true});
