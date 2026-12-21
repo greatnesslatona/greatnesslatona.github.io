@@ -261,7 +261,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
 #fsend[disabled]{opacity:.6;cursor:progress}#fnote:not(:empty){display:block;margin-top:12px}
 #done{display:none;border:1px solid var(--gold);border-radius:16px;padding:18px}
 #done.on{display:block}
-#done.copyonly #mailto{display:none}
+#done.copyonly{display:none!important}
 #done pre{white-space:pre-wrap;font:15px/1.55 Manrope,sans-serif;background:var(--bg);padding:14px;border-radius:10px;margin:12px 0;color:var(--ink)}
 .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 
@@ -503,11 +503,11 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
       <label>Venue<input id="loc" name="loc" placeholder="Venue or hall, if known" maxlength="140"></label>
       <label class="full">Tell her about it<textarea id="msg" name="msg" maxlength="2000" placeholder="Theme, programme, dignitaries expected, script length for voice-overs" aria-describedby="e-msg"></textarea><small class="err" id="e-msg"></small></label>
       <div class="full"><button class="btn" type="submit" id="fsend">Send enquiry</button> <span class="note" id="fnote" aria-live="polite"></span></div>
-      <div id="sent" class="full" role="status" tabindex="-1"><b>Thank you — your enquiry has been sent.</b> <span class="soft">Greatness will get back to you on the phone number or email you gave. A copy is below for your records.</span></div>
+      <div id="sent" class="full" role="status" tabindex="-1"><b id="sentH">Thank you — your enquiry has been sent.</b> <span class="soft" id="sentT">Greatness will get back to you on the phone number or email you gave.</span></div>
       <div id="done" class="full" aria-live="polite" tabindex="-1">
         <b id="doneH">Your enquiry is ready.</b> <span class="soft" id="doneT">Copy it or open it in your email app and send it to latonagreatness3@gmail.com.</span>
         <pre id="out"></pre>
-        <div class="acts"><button class="btn" type="button" id="copy">Copy enquiry</button><a class="btn ghost" id="mailto" href="mailto:latonagreatness3@gmail.com">Open in email</a><span id="cst" class="note"></span></div>
+        <div class="acts"><a class="btn" id="gmail" href="mailto:latonagreatness3@gmail.com">Open in Gmail</a><a class="btn ghost" id="mailto" href="mailto:latonagreatness3@gmail.com">Other email app</a><button class="btn ghost" type="button" id="copy">Copy enquiry</button><span id="cst" class="note"></span></div>
       </div>
     </form>
   </div>
@@ -879,8 +879,17 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
       val('msg') && `\n${val('msg')}`,
       `\n${val('name')} — ${val('reach')}`
     ].filter(Boolean).join('\n');
-    $('mailto').href = 'mailto:latonagreatness3@gmail.com?subject=' + encodeURIComponent(vo ? 'Voice-over enquiry' : 'MC booking enquiry: ' + val('type')) + '&body=' + encodeURIComponent($('out').textContent);
+    const subj = encodeURIComponent(vo ? 'Voice-over enquiry' : 'MC booking enquiry: ' + val('type')), body = encodeURIComponent($('out').textContent), to = 'latonagreatness3@gmail.com';
+    $('mailto').href = `mailto:${to}?subject=${subj}&body=${body}`;
+    // Gmail: the app on iPhone/iPad, the default mail app on Android (Gmail on most phones), Gmail in a new tab on computers.
+    const g = $('gmail');
+    if (isIOS) { g.href = `googlegmail://co?to=${to}&subject=${subj}&body=${body}`; g.removeAttribute('target'); }
+    else if (isAndroid) { g.href = `intent:${to}?subject=${subj}&body=${body}#Intent;scheme=mailto;action=android.intent.action.SENDTO;package=com.google.android.gm;S.browser_fallback_url=${encodeURIComponent($('mailto').href)};end`; g.removeAttribute('target'); }
+    else { g.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subj}&body=${body}`; g.target = '_blank'; g.rel = 'noopener'; }
   };
+  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), isAndroid = /Android/i.test(navigator.userAgent);
+  // If Gmail isn't installed on an iPhone, fall back to the normal email app.
+  $('gmail').addEventListener('click', e => { if (!isIOS) return; const t = setTimeout(() => { if (!document.hidden) location.href = $('mailto').href; }, 1500); addEventListener('pagehide', () => clearTimeout(t), {once: true}); document.addEventListener('visibilitychange', () => clearTimeout(t), {once: true}); });
   const showEmail = (h, txt) => { $('doneH').textContent = h; $('doneT').textContent = txt; $('done').classList.add('on'); $('cst').textContent = ''; $('done').focus({preventScroll: true}); $('done').scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'}); };
   $('f').addEventListener('submit', async e => {
     e.preventDefault();
@@ -891,31 +900,40 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
     $('sent').classList.remove('on'); $('done').classList.remove('on', 'copyonly');
     if (!SEND_DIRECT) { showEmail('Your enquiry is ready.', 'Copy it or open it in your email app and send it to latonagreatness3@gmail.com.'); return; }
     const btn = $('fsend'); btn.disabled = true; btn.textContent = 'Sending…';
-    const slow1 = setTimeout(() => { $('fnote').textContent = 'Still sending. This can take up to a minute, so please keep this page open.'; }, 4000);
-    const slow2 = setTimeout(() => { $('fnote').textContent = 'Nearly there, thank you for waiting.'; }, 35000);
-    try {
-      if (!$('f').elements['company-site'].value) {
-        const reach = val('reach'), multiDay = multi() && val('date2');
-        const data = {
-          _subject: `New booking enquiry from ${val('name')}`, _template: 'table', _captcha: 'false',
-          Name: val('name'), Organisation: val('org'), 'Phone or email': reach, 'Booking for': val('type'), Duration: val('dur'),
-          [multiDay ? 'From' : 'Date']: val('date'), ...(multiDay ? {To: val('date2')} : {}), 'Starts at': val('t1'), 'Ends at': val('t2'),
-          'Expected guests': val('guests'), City: val('city'), 'State or region': val('state'), Country: val('country'), Venue: val('loc'),
-          Message: val('msg'), Enquiry: $('out').textContent
-        };
-        if (reach.includes('@')) data._replyto = reach;
-        const r = await fetch('https://formsubmit.co/ajax/latonagreatness3@gmail.com', {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(data)});
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
-      }
-      $('sent').classList.add('on'); $('sent').focus({preventScroll: true}); $('sent').scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'});
+    const fail = () => {
+      $('sent').classList.remove('on'); $('done').classList.remove('copyonly');
+      showEmail('We couldn\u2019t send it from the page.', (isIOS || isAndroid) ? 'Opening Gmail with your enquiry already written. Just tap send. If it doesn\u2019t open, use the buttons below.' : 'Please send it by email instead. Open it in Gmail, or copy it. It goes to latonagreatness3@gmail.com.');
+      if (isIOS || isAndroid) setTimeout(() => $('gmail').click(), 900);
+    };
+    const done = (h, t) => {
+      $('sentH').textContent = h; $('sentT').textContent = t;
+      $('sent').classList.add('on'); $('sent').scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'});
       $('f').querySelectorAll('input:not([type=hidden]),textarea').forEach(i => { i.value = ''; i.removeAttribute('aria-invalid'); });
       $('guests').value = ''; onCountry();
       showEmail('Your copy', 'Keep this for your records.'); $('done').classList.add('copyonly');
       $('sent').focus({preventScroll: true});
-    } catch {
-      showEmail('We couldn\u2019t send it from the page.', 'Please send it by email instead — copy it, or open it in your email app. It goes to latonagreatness3@gmail.com.');
-    } finally { clearTimeout(slow1); clearTimeout(slow2); $('fnote').textContent = ''; btn.disabled = false; btn.textContent = 'Send enquiry'; }
+      btn.disabled = false; btn.textContent = 'Send enquiry';
+    };
+    const SENT_H = 'Thank you \u2014 your enquiry has been sent.', SENT_T = 'Greatness will get back to you on the phone number or email you gave.';
+    if ($('f').elements['company-site'].value) { done(SENT_H, SENT_T); return; }
+    const reach = val('reach'), multiDay = multi() && val('date2');
+    const data = {
+      _subject: `New booking enquiry from ${val('name')}`, _template: 'table', _captcha: 'false',
+      Name: val('name'), Organisation: val('org'), 'Phone or email': reach, 'Booking for': val('type'), Duration: val('dur'),
+      [multiDay ? 'From' : 'Date']: val('date'), ...(multiDay ? {To: val('date2')} : {}), 'Starts at': val('t1'), 'Ends at': val('t2'),
+      'Expected guests': val('guests'), City: val('city'), 'State or region': val('state'), Country: val('country'), Venue: val('loc'),
+      Message: val('msg'), Enquiry: $('out').textContent
+    };
+    if (reach.includes('@')) data._replyto = reach;
+    // FormSubmit can take up to a minute to answer. keepalive lets the send carry on in the background,
+    // so after a few seconds the visitor is told it's on its way instead of watching a frozen button.
+    const req = fetch('https://formsubmit.co/ajax/latonagreatness3@gmail.com', {method: 'POST', keepalive: true, headers: {Accept: 'application/json'}, body: new URLSearchParams(data)})
+      .then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status); });
+    const first = await Promise.race([req.then(() => 'ok', () => 'fail'), new Promise(z => setTimeout(() => z('slow'), 6000))]);
+    if (first === 'ok') return done(SENT_H, SENT_T);
+    if (first === 'fail') { btn.disabled = false; btn.textContent = 'Send enquiry'; return fail(); }
+    done('Thank you \u2014 your enquiry is on its way.', 'It\u2019s being delivered to Greatness now; you can carry on looking around.');
+    req.then(() => { $('sentH').textContent = SENT_H; $('sentT').textContent = SENT_T; }, fail);
   });
   $('copy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText($('out').textContent); $('cst').textContent = 'Copied.'; }
