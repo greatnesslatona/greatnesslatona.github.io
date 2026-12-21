@@ -103,7 +103,7 @@ nav .in{display:flex;align-items:center;gap:14px;min-height:74px}
 .say{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(30px,4.6vw,62px);line-height:1.12;letter-spacing:-.01em;max-width:none;margin:0}
 .say i{font-style:normal;color:#5d5148;transition:color .5s}
 .say i.on{color:var(--ink)}.say i.g{font-style:italic}.say i.g.on{color:var(--gold2)}
-#about{overflow-x:clip}.abio{position:relative;isolation:isolate;min-height:min(92vh,860px);display:flex;align-items:center;padding:clamp(40px,6vw,80px) 0}.abio .say{max-width:52%;position:relative;z-index:3;font-size:clamp(30px,3.5vw,50px)}.apic{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;z-index:0;overflow:hidden}.apic img{position:absolute;top:0;right:0;height:100%;width:72%;object-fit:cover;object-position:30% 22%;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}.abg{filter:brightness(.45) saturate(.85)}.afg{z-index:1}.apic::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,var(--bg) 0%,transparent 14%,transparent 86%,var(--bg) 100%);pointer-events:none}
+#about{overflow-x:clip}.abio{position:relative;isolation:isolate;min-height:min(92vh,860px);display:flex;align-items:center;padding:clamp(40px,6vw,80px) 0}.abio .say{max-width:58%;position:relative;z-index:3;font-size:clamp(30px,3.5vw,50px)}.apic{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;z-index:0;overflow:hidden}.apic img{position:absolute;top:0;right:0;height:100%;width:66%;object-fit:cover;object-position:30% 22%;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}.abg{filter:brightness(.45) saturate(.85)}.afg{z-index:1}.apic::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,var(--bg) 0%,transparent 14%,transparent 86%,var(--bg) 100%);pointer-events:none}
 @media(max-width:760px){.abio{display:block;min-height:0;padding:min(118vw,560px) 0 10px}.abio .say{max-width:none}.apic img{width:100%;height:min(135vw,640px);object-position:50% 15%;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}.apic::after{background:linear-gradient(180deg,var(--bg) 0%,transparent 12%)}}
 .about2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:clamp(48px,6vw,80px);padding-top:32px;border-top:1px solid var(--line)}
 .about2 h3{color:var(--gold2);font-size:22px;margin-bottom:6px}
@@ -258,7 +258,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
 [aria-invalid=true]{border-color:#ff8f73!important}
 #sent{display:none;border:1px solid var(--gold);border-radius:16px;padding:18px;background:#cba05214}
 #sent.on{display:block}
-#fsend[disabled]{opacity:.6;cursor:progress}
+#fsend[disabled]{opacity:.6;cursor:progress}#fnote:not(:empty){display:block;margin-top:12px}
 #done{display:none;border:1px solid var(--gold);border-radius:16px;padding:18px}
 #done.on{display:block}
 #done.copyonly #mailto{display:none}
@@ -354,7 +354,7 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
   <div class="in">
     <h2 class="sr" id="about-h">About Greatness</h2>
     <div class="kick" aria-hidden="true">About Greatness</div>
-    <div class="abio"><div class="apic"><img class="abg" src="about-bg.jpg" loading="lazy" decoding="async" alt="Greatness Latona in a pink suit, clapping and smiling on stage at AISCE 2026"><img class="afg" src="about-fg.webp" loading="lazy" decoding="async" alt="" aria-hidden="true"></div><p class="say" id="say">Greatness Latona, The Global MC, is an event host, speaker, voice artist and *registered *nurse. From corporate conferences to moderated conversations and red carpets, she brings *structure, *energy and intentional storytelling, so every audience feels *seen, involved and connected, long after the moment is over.</p></div>
+    <div class="abio"><div class="apic"><img class="abg" src="about-bg.jpg" loading="lazy" decoding="async" alt="Greatness Latona in a pink suit, clapping and smiling on stage at AISCE 2026"><img class="afg" src="about-fg.webp" loading="lazy" decoding="async" alt="" aria-hidden="true"></div><p class="say" id="say">Greatness Latona, The Global MC, is an event host, speaker, voice artist and *registered *nurse. She brings *structure, *energy and intentional storytelling to every stage, so every audience feels *seen and connected.</p></div>
     <div class="about2">
       <div class="lift pre"><h3>Composure</h3><p>Calm, clear delivery that keeps formal programmes on track, even when plans shift.</p></div>
       <div class="lift pre"><h3>Protocol</h3><p>Commissioners, chairs, sponsors and speakers introduced correctly and graciously.</p></div>
@@ -502,7 +502,7 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
       <label id="cityL" hidden>City<input id="city" name="city" placeholder="Start typing, e.g. Ikeja" maxlength="80" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cities"><ul class="sug" id="cities" role="listbox" hidden></ul></label>
       <label>Venue<input id="loc" name="loc" placeholder="Venue or hall, if known" maxlength="140"></label>
       <label class="full">Tell her about it<textarea id="msg" name="msg" maxlength="2000" placeholder="Theme, programme, dignitaries expected, script length for voice-overs" aria-describedby="e-msg"></textarea><small class="err" id="e-msg"></small></label>
-      <div class="full"><button class="btn" type="submit" id="fsend">Send enquiry</button> <span class="note" id="fnote"></span></div>
+      <div class="full"><button class="btn" type="submit" id="fsend">Send enquiry</button> <span class="note" id="fnote" aria-live="polite"></span></div>
       <div id="sent" class="full" role="status" tabindex="-1"><b>Thank you — your enquiry has been sent.</b> <span class="soft">Greatness will get back to you on the phone number or email you gave. A copy is below for your records.</span></div>
       <div id="done" class="full" aria-live="polite" tabindex="-1">
         <b id="doneH">Your enquiry is ready.</b> <span class="soft" id="doneT">Copy it or open it in your email app and send it to latonagreatness3@gmail.com.</span>
@@ -891,6 +891,8 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
     $('sent').classList.remove('on'); $('done').classList.remove('on', 'copyonly');
     if (!SEND_DIRECT) { showEmail('Your enquiry is ready.', 'Copy it or open it in your email app and send it to latonagreatness3@gmail.com.'); return; }
     const btn = $('fsend'); btn.disabled = true; btn.textContent = 'Sending…';
+    const slow1 = setTimeout(() => { $('fnote').textContent = 'Still sending. This can take up to a minute, so please keep this page open.'; }, 4000);
+    const slow2 = setTimeout(() => { $('fnote').textContent = 'Nearly there, thank you for waiting.'; }, 35000);
     try {
       if (!$('f').elements['company-site'].value) {
         const reach = val('reach'), multiDay = multi() && val('date2');
@@ -913,7 +915,7 @@ footer .row2{max-width:1240px;margin:26px auto 0;display:flex;flex-direction:col
       $('sent').focus({preventScroll: true});
     } catch {
       showEmail('We couldn\u2019t send it from the page.', 'Please send it by email instead — copy it, or open it in your email app. It goes to latonagreatness3@gmail.com.');
-    } finally { btn.disabled = false; btn.textContent = 'Send enquiry'; }
+    } finally { clearTimeout(slow1); clearTimeout(slow2); $('fnote').textContent = ''; btn.disabled = false; btn.textContent = 'Send enquiry'; }
   });
   $('copy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText($('out').textContent); $('cst').textContent = 'Copied.'; }
